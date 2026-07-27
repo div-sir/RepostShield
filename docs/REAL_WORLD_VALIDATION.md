@@ -23,6 +23,31 @@ Do not publish a source merely because it was used for testing.
 `source_license.redistribution_allowed` controls whether pixels may accompany a
 public dataset card.
 
+Create a private JSONL inventory beside the source files:
+
+```json
+{"path":"sources/example.png","content_family":"digital_illustration","source_license":{"kind":"creator_owned","redistribution_allowed":false,"consent_record":"private:consent-0100"},"notes":""}
+```
+
+Only `path`, `content_family`, `source_license`, optional `split` and optional
+`notes` are accepted. Unknown fields are rejected so an email address, creator
+name or other accidental private metadata cannot silently enter the public
+manifest. Relative paths are resolved from the inventory file.
+
+Convert the inventory with:
+
+```bash
+repostshield dataset-intake private/inventory.jsonl data/manifest.jsonl \
+  --split-seed frozen-study-seed-2026-01
+```
+
+The generated manifest uses HMAC-derived opaque source IDs and does not retain
+the input path or filename. It hashes the original bytes, applies EXIF
+orientation for recorded dimensions, rejects duplicate bytes, animated images
+and oversized decoded images, then validates the completed output. The split
+seed is not a secret, but it must be preregistered and frozen before inspecting
+holdout results.
+
 ## 2. Freeze source-level splits
 
 Every derivative of one `source_id` belongs to exactly one split:
@@ -88,7 +113,7 @@ Store one JSON object per line. The authoritative schema is
 Validate it with:
 
 ```bash
-python tools/validate_dataset_manifest.py data/manifest.jsonl
+repostshield dataset-validate data/manifest.jsonl
 ```
 
 The validator rejects duplicate sample IDs, malformed hashes, unsupported

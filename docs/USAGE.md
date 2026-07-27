@@ -143,6 +143,46 @@ This needs no fingerprint secret. It checks both `claim_signature_valid` and
 exact, supported fields. Compare `signer_public_key` with a trusted account/key
 registry because a self-presented key does not identify its owner.
 
+## Create a real-image evaluation manifest
+
+Keep source paths in a private inventory that is never committed:
+
+```json
+{"path":"sources/art-001.png","content_family":"digital_illustration","source_license":{"kind":"creator_owned","redistribution_allowed":false,"consent_record":"private:consent-001"}}
+{"path":"sources/photo-002.jpg","content_family":"photograph","source_license":{"kind":"permissive_license","redistribution_allowed":true,"license_name":"CC BY 4.0","license_url":"https://creativecommons.org/licenses/by/4.0/"}}
+```
+
+Generate the sanitized public manifest:
+
+```bash
+repostshield dataset-intake private/inventory.jsonl data/manifest.jsonl \
+  --split-seed frozen-study-seed-2026-01
+```
+
+Defaults are 70% train, 15% calibration and 15% holdout. Ratios can be changed
+with `--train-ratio`, `--calibration-ratio` and `--holdout-ratio`; values are
+normalized and every ratio must be positive. An inventory row may instead set
+an explicit `split` of `train`, `calibration` or `holdout`.
+
+The split seed is deliberately fixed before evaluation. It creates stable
+opaque IDs and source-level splits; changing it creates a different experiment.
+The output records source/output SHA-256, EXIF-oriented dimensions, source
+family, rights data and intake software version. Paths and filenames are not
+copied. Duplicate bytes, animated images, unsupported fields, invalid rights
+records and images above the decoded-pixel limit are rejected.
+
+Validate an existing manifest:
+
+```bash
+repostshield dataset-validate data/manifest.jsonl \
+  --json-output evidence/manifest-summary.json
+```
+
+The equivalent source-checkout tools are
+`tools/create_dataset_manifest.py` and `tools/validate_dataset_manifest.py`.
+Do not place creator names, email addresses, account identifiers or private
+consent documents in a distributable manifest.
+
 ## Exit codes and scripting
 
 | Code | Meaning |
@@ -192,6 +232,30 @@ Both functions accept Pillow images and do not mutate the input. Protection
 returns RGB. The defaults create v2 marks; pass the recorded `algorithm`,
 `strength` and `repetitions` when verifying data outside the CLI. Only complete
 8×8 blocks carry bits.
+
+## Python dataset API
+
+```python
+from repostshield import (
+    build_intake_manifest,
+    validate_manifest,
+    write_manifest,
+)
+
+records = build_intake_manifest(
+    "private/inventory.jsonl",
+    split_seed="frozen-study-seed-2026-01",
+)
+write_manifest(records, "data/manifest.jsonl")
+summary, errors = validate_manifest("data/manifest.jsonl")
+if errors:
+    raise RuntimeError(errors)
+print(summary)
+```
+
+The API returns ordinary dictionaries so a research pipeline can append
+protected derivatives and platform observations while retaining the same
+`source_id` and split.
 
 ## Batch and service use
 

@@ -11,8 +11,8 @@ distinction between measured evidence and product claims.
 5. Keep every derivative of a source image in the same dataset split.
 6. Run
    `PYTHONPATH=src python -W error::ResourceWarning -m unittest discover -s tests -v`.
-7. Run `python tools/validate_dataset_manifest.py <manifest.jsonl>` for dataset
-   contributions.
+7. Use `repostshield dataset-intake` to sanitize private source inventories and
+   `repostshield dataset-validate <manifest.jsonl>` for dataset contributions.
 
 Do not submit copyrighted datasets without redistribution permission, private
 keys, personal information, or code intended to automate copyright penalties.

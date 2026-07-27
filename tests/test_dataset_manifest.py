@@ -79,6 +79,19 @@ class DatasetManifestTests(unittest.TestCase):
         self.assertIn("source_sha256", result.stderr)
         self.assertIn("unknown fields", result.stderr)
 
+    def test_nested_schema_types_and_platform_timestamp_are_rejected(self):
+        invalid = record("sample-1", "source-1", "platform_holdout")
+        invalid["source_license"]["license_url"] = 123
+        invalid["operations"][0]["parameters"] = "not-an-object"
+        invalid["platform"]["captured_at"] = "2026-07-27"
+        invalid["notes"] = ["not", "text"]
+        result = self.run_validator([invalid])
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("license_url", result.stderr)
+        self.assertIn("parameters must be an object", result.stderr)
+        self.assertIn("ISO 8601 timezone", result.stderr)
+        self.assertIn("notes must be a string", result.stderr)
+
 
 if __name__ == "__main__":
     unittest.main()

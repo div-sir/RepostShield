@@ -6,6 +6,14 @@ release gates are documented in
 machine-readable record schema is
 [`schemas/dataset-manifest-v1.schema.json`](schemas/dataset-manifest-v1.schema.json).
 
+Create and validate the source intake manifest with:
+
+```bash
+repostshield dataset-intake private/inventory.jsonl data/manifest.jsonl \
+  --split-seed frozen-study-seed-2026-01
+repostshield dataset-validate data/manifest.jsonl
+```
+
 The detector must not be evaluated by randomly splitting transformed files.
 Every derivative of one source image belongs to exactly one split.
 
