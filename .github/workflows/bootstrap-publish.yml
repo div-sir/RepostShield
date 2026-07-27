@@ -1,0 +1,45 @@
+name: Publish v0.1.0a4
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/bootstrap-publish.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: v0.1.0a4
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install and test
+        run: |
+          python -m pip install build twine
+          python -m pip install .
+          python -W error::ResourceWarning -m unittest discover -s tests -v
+      - name: Build release artifacts
+        run: |
+          export SOURCE_DATE_EPOCH="$(git log -1 --pretty=%ct)"
+          python -m build
+          python tools/normalize_sdist.py dist/*.tar.gz
+          python -m twine check dist/*
+          cd dist
+          sha256sum * > SHA256SUMS.txt
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v0.1.0a4 dist/* \
+            --verify-tag \
+            --generate-notes \
+            --title "RepostShield v0.1.0a4"
