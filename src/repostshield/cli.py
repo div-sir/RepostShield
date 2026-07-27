@@ -9,6 +9,10 @@ from pathlib import Path
 
 from PIL import Image, ImageOps
 
+from .dataset import (
+    DatasetIntakeError, build_intake_manifest, build_roundtrip_manifest,
+    validate_manifest, write_manifest,
+)
 from .fingerprint import (
     ALGORITHM, MAX_IMAGE_PIXELS, embed_fingerprint, fingerprint_id,
     verify_fingerprint,
@@ -219,6 +223,70 @@ def verify_claim(args) -> int:
     return 0 if output["claim_signature_valid"] and structure_valid else 1
 
 
+def dataset_intake(args) -> int:
+    _require_distinct((args.inventory, args.output, args.json_output))
+    _refuse_overwrite((args.output, args.json_output), args.force)
+    try:
+        records = build_intake_manifest(
+            args.inventory,
+            split_seed=args.split_seed,
+            ratios={
+                "train": args.train_ratio,
+                "calibration": args.calibration_ratio,
+                "holdout": args.holdout_ratio,
+            },
+            reserved_paths=(args.output, args.json_output),
+        )
+        write_manifest(records, args.output, force=args.force)
+    except DatasetIntakeError as exc:
+        raise SystemExit(str(exc)) from exc
+    summary, errors = validate_manifest(args.output)
+    output = {"manifest": str(args.output), **summary, "errors": errors}
+    _emit(output, args.json_output)
+    return 0 if not errors else 1
+
+
+def dataset_validate(args) -> int:
+    _require_distinct((args.manifest, args.json_output))
+    _refuse_overwrite((args.json_output,), args.force)
+    summary, errors = validate_manifest(args.manifest)
+    _emit({**summary, "errors": errors}, args.json_output)
+    return 0 if not errors else 1
+
+
+def dataset_observe(args) -> int:
+    _require_distinct((
+        args.manifest,
+        args.observations,
+        args.output,
+        args.json_output,
+    ))
+    _refuse_overwrite((args.output, args.json_output), args.force)
+    try:
+        records = build_roundtrip_manifest(
+            args.manifest,
+            args.observations,
+            reserved_paths=(
+                args.manifest,
+                args.observations,
+                args.output,
+                args.json_output,
+            ),
+        )
+        write_manifest(records, args.output, force=args.force)
+    except DatasetIntakeError as exc:
+        raise SystemExit(str(exc)) from exc
+    summary, errors = validate_manifest(args.output)
+    output = {
+        "manifest": str(args.output),
+        "base_manifest": str(args.manifest),
+        **summary,
+        "errors": errors,
+    }
+    _emit(output, args.json_output)
+    return 0 if not errors else 1
+
+
 def parser() -> argparse.ArgumentParser:
     root = argparse.ArgumentParser(prog="repostshield")
     commands = root.add_subparsers(dest="command", required=True)
@@ -251,6 +319,47 @@ def parser() -> argparse.ArgumentParser:
     p.add_argument("--force", action="store_true",
                    help="permit overwriting --json-output only")
     p.set_defaults(func=verify_claim)
+    p = commands.add_parser(
+        "dataset-intake",
+        help="build a sanitized manifest from a private JSONL source inventory",
+    )
+    p.add_argument("inventory")
+    p.add_argument("output")
+    p.add_argument(
+        "--split-seed",
+        required=True,
+        help="fixed preregistered seed for opaque IDs and deterministic splits",
+    )
+    p.add_argument("--train-ratio", type=float, default=0.70)
+    p.add_argument("--calibration-ratio", type=float, default=0.15)
+    p.add_argument("--holdout-ratio", type=float, default=0.15)
+    p.add_argument("--json-output")
+    p.add_argument("--force", action="store_true")
+    p.set_defaults(func=dataset_intake)
+    p = commands.add_parser(
+        "dataset-observe",
+        help="append sanitized platform round-trip observations to a manifest",
+    )
+    p.add_argument("manifest", help="validated base JSONL manifest")
+    p.add_argument(
+        "observations",
+        help="private JSONL inventory of downloaded or captured images",
+    )
+    p.add_argument("output", help="new combined JSONL manifest")
+    p.add_argument("--json-output")
+    p.add_argument("--force", action="store_true")
+    p.set_defaults(func=dataset_observe)
+    p = commands.add_parser(
+        "dataset-validate",
+        help="validate a dataset JSONL manifest and summarize its strata",
+    )
+    p.add_argument("manifest")
+    p.add_argument("--json-output")
+    p.add_argument(
+        "--force", action="store_true",
+        help="permit overwriting --json-output only",
+    )
+    p.set_defaults(func=dataset_validate)
     return root
 
 

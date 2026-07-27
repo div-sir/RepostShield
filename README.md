@@ -20,7 +20,10 @@ Credential. A valid signature authenticates a key, not a legal identity.
 - staged verification: direct first, bounded geometry recovery only on failure;
 - JPEG, WebP, AVIF, resize, mild crop, rotation and perspective experiments;
 - static PNG, JPEG, WebP and AVIF output through Pillow;
-- safe CLI overwrite behavior, machine-readable output and a Python API.
+- safe CLI overwrite behavior, machine-readable output and a Python API;
+- deterministic, source-level dataset intake with opaque IDs and manifest
+  validation for real-world evaluation.
+- sanitized platform round-trip intake with reproducible observation lineage.
 
 ## Evidence and failure boundaries
 
@@ -88,6 +91,20 @@ Verification separately reports the sidecar signature, secret/work binding,
 pixel fingerprint, synchronization hypothesis and exact-file SHA-256 match.
 Use `verify-claim` when only the public sidecar signature should be checked.
 
+To create a sanitized evaluation manifest without publishing local filenames:
+
+```bash
+repostshield dataset-intake private/inventory.jsonl data/manifest.jsonl \
+  --split-seed frozen-study-seed-2026-01
+repostshield dataset-observe data/manifest.jsonl \
+  private/platform-observations.jsonl data/manifest-with-platform.jsonl
+repostshield dataset-validate data/manifest.jsonl
+```
+
+The inventory remains private and contains source paths, content families and
+rights metadata. The generated manifest contains hashes and opaque IDs, but no
+source path or filename. Freeze the seed before producing derivatives.
+
 See the [complete usage guide](docs/USAGE.md), [platform integration guide](docs/INTEGRATION.md),
 [claim schema](docs/CLAIM_SCHEMA.md), [security policy](SECURITY.md), and
 [algorithm card](MODEL_CARD.md) before integrating the project.
@@ -114,6 +131,10 @@ print(result.detected, result.score, result.carrier_score)
 - `carrier_position_ablation.py`: v1/v2 carrier comparison;
 - `fingerprint_false_positive_calibration.py`: 1,500 negative controls;
 - `fingerprint_performance_benchmark.py`: staged latency benchmark;
+- `tools/create_dataset_manifest.py`: sanitize a private source inventory and
+  freeze source-level splits;
+- `tools/append_platform_observations.py`: append downloaded platform outputs
+  without publishing local paths;
 - `tools/validate_dataset_manifest.py`: validate real-world evaluation records;
 - passive JPEG-history scripts: secondary research only.
 

@@ -1,5 +1,14 @@
 # Release checklist
 
+## In development after 0.1.0a4
+
+- deterministic private-inventory intake with opaque source IDs;
+- source-level train/calibration/holdout assignment from a frozen seed;
+- EXIF-aware dimensions, duplicate-byte and animated-source rejection;
+- `dataset-intake` and `dataset-validate` CLI commands;
+- `dataset-observe` platform lineage ingestion;
+- 43 unit and end-to-end tests.
+
 ## Completed for 0.1.0a4
 
 - installable wheel and `src/` package layout;
