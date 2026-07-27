@@ -32,7 +32,7 @@ flowchart TD
 | Alpha engineering | Installable package, CLI, claims, tests and documentation | Passed locally |
 | Public project | Repository, CI results, tag and GitHub release | Passed for v0.1.0a4 |
 | Real corpus | 1,000+ licensed or creator-owned sources | Intake tooling ready; collection not started |
-| Platform holdout | Versioned upload/download pipelines | Not started |
+| Platform holdout | Versioned upload/download pipelines | Observation intake ready; captures not started |
 | Common-condition robustness | 90% per supported family and 95% overall | Not established on real data |
 | Negative calibration | Product target with 95% confidence bound | 0/1,500 synthetic; upper bound about 0.255% |
 | Sparse line art and arbitrary crop | Supported target or explicit exclusion | Not passed |

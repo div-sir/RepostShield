@@ -162,7 +162,8 @@ repostshield dataset-intake private/inventory.jsonl data/manifest.jsonl \
 Defaults are 70% train, 15% calibration and 15% holdout. Ratios can be changed
 with `--train-ratio`, `--calibration-ratio` and `--holdout-ratio`; values are
 normalized and every ratio must be positive. An inventory row may instead set
-an explicit `split` of `train`, `calibration` or `holdout`.
+an explicit `split` of `train`, `calibration`, `holdout` or
+`platform_holdout`. Automatic assignment uses the first three.
 
 The split seed is deliberately fixed before evaluation. It creates stable
 opaque IDs and source-level splits; changing it creates a different experiment.
@@ -179,9 +180,43 @@ repostshield dataset-validate data/manifest.jsonl \
 ```
 
 The equivalent source-checkout tools are
-`tools/create_dataset_manifest.py` and `tools/validate_dataset_manifest.py`.
+`tools/create_dataset_manifest.py`, `tools/append_platform_observations.py` and
+`tools/validate_dataset_manifest.py`.
 Do not place creator names, email addresses, account identifiers or private
 consent documents in a distributable manifest.
+
+### Append platform round-trip observations
+
+Reserve platform-test sources during intake by setting
+`"split":"platform_holdout"` in their private inventory rows. Automatic HMAC
+assignment continues to use train/calibration/holdout.
+
+After downloading or capturing a protected image through a normal platform
+path, create a private observation inventory:
+
+```json
+{"path":"downloads/platform-output.webp","parent_sample_id":"src-opaque-original","platform":{"name":"Example Platform","app_version":"1.2.3","os":"iOS 27","device":"test-device-class","captured_at":"2026-07-27T12:00:00+08:00"},"operations":[{"name":"manual_download","parameters":{"surface":"normal-user-path"}}]}
+```
+
+Append it without mutating the frozen base manifest:
+
+```bash
+repostshield dataset-observe data/manifest.jsonl \
+  private/platform-observations.jsonl data/manifest-with-platform.jsonl \
+  --json-output evidence/platform-intake-summary.json
+```
+
+Only `path`, `parent_sample_id`, `platform`, optional `operations` and optional
+`notes` are accepted. The path is resolved relative to the private observation
+inventory and never copied to output. Every parent must already belong to
+`platform_holdout`. Duplicate observations, animated images, invalid timestamps,
+oversized decoded images and output/source path collisions are rejected.
+
+To record a second repost or compression cycle, use the first observation's
+opaque sample ID as the next inventory row's `parent_sample_id`. The new record
+inherits the full operation chain. Use coarse device classes; do not publish
+account names, post URLs, device serial numbers or other identifiers in
+`platform`, `operations` or `notes`.
 
 ## Exit codes and scripting
 
@@ -238,6 +273,7 @@ returns RGB. The defaults create v2 marks; pass the recorded `algorithm`,
 ```python
 from repostshield import (
     build_intake_manifest,
+    build_roundtrip_manifest,
     validate_manifest,
     write_manifest,
 )
@@ -247,6 +283,11 @@ records = build_intake_manifest(
     split_seed="frozen-study-seed-2026-01",
 )
 write_manifest(records, "data/manifest.jsonl")
+combined = build_roundtrip_manifest(
+    "data/manifest.jsonl",
+    "private/platform-observations.jsonl",
+)
+write_manifest(combined, "data/manifest-with-platform.jsonl")
 summary, errors = validate_manifest("data/manifest.jsonl")
 if errors:
     raise RuntimeError(errors)

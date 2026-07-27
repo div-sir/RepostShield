@@ -23,6 +23,7 @@ Credential. A valid signature authenticates a key, not a legal identity.
 - safe CLI overwrite behavior, machine-readable output and a Python API;
 - deterministic, source-level dataset intake with opaque IDs and manifest
   validation for real-world evaluation.
+- sanitized platform round-trip intake with reproducible observation lineage.
 
 ## Evidence and failure boundaries
 
@@ -95,6 +96,8 @@ To create a sanitized evaluation manifest without publishing local filenames:
 ```bash
 repostshield dataset-intake private/inventory.jsonl data/manifest.jsonl \
   --split-seed frozen-study-seed-2026-01
+repostshield dataset-observe data/manifest.jsonl \
+  private/platform-observations.jsonl data/manifest-with-platform.jsonl
 repostshield dataset-validate data/manifest.jsonl
 ```
 
@@ -130,6 +133,8 @@ print(result.detected, result.score, result.carrier_score)
 - `fingerprint_performance_benchmark.py`: staged latency benchmark;
 - `tools/create_dataset_manifest.py`: sanitize a private source inventory and
   freeze source-level splits;
+- `tools/append_platform_observations.py`: append downloaded platform outputs
+  without publishing local paths;
 - `tools/validate_dataset_manifest.py`: validate real-world evaluation records;
 - passive JPEG-history scripts: secondary research only.
 

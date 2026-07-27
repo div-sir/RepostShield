@@ -57,6 +57,11 @@ Every derivative of one `source_id` belongs to exactly one split:
 - `holdout`: final unseen-source evaluation;
 - `platform_holdout`: real platform/app/device pipelines.
 
+Automatic HMAC assignment uses train/calibration/holdout. Set
+`"split":"platform_holdout"` explicitly in the private source inventory before
+any platform test. This freezes those sources outside algorithm development
+while still deriving their opaque IDs from the preregistered seed.
+
 Do not move a failing holdout source into training. Create the split assignment
 before producing derivatives and retain it in an immutable manifest.
 
@@ -100,6 +105,33 @@ For each platform pipeline:
 
 Do not automate against a platform in violation of its terms. Use creator-owned
 test accounts and remove test posts when the protocol requires it.
+
+Record private download paths in a separate JSONL inventory:
+
+```json
+{"path":"downloads/example.webp","parent_sample_id":"src-opaque-original","platform":{"name":"Example Platform","app_version":"1.2.3","os":"iOS 27","device":"test-device-class","captured_at":"2026-07-27T12:00:00+08:00"},"operations":[{"name":"manual_download","parameters":{"surface":"normal-user-path"}}],"notes":""}
+```
+
+Append the observations into a new manifest:
+
+```bash
+repostshield dataset-observe data/manifest.jsonl \
+  private/platform-observations.jsonl data/manifest-with-platform.jsonl
+repostshield dataset-validate data/manifest-with-platform.jsonl
+```
+
+The parent source must already use `platform_holdout`. The command hashes and
+inspects each returned image, derives a deterministic sample ID from public
+metadata and bytes, copies the parent's operation chain, and appends a
+`platform_round_trip` operation containing the opaque parent ID, output format
+and byte count. Local paths and filenames are not copied. A later repost can use
+an earlier platform sample as its parent, so second and subsequent compression
+cycles retain explicit lineage. Use a new observation file per cycle when the
+next parent ID is not yet known.
+
+Use coarse device classes in distributable metadata. Do not put account names,
+post URLs, device serial numbers or other identifiers in `platform`, `operations`
+or `notes`.
 
 ## 5. JSONL manifest
 

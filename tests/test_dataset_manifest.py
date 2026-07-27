@@ -92,6 +92,17 @@ class DatasetManifestTests(unittest.TestCase):
         self.assertIn("ISO 8601 timezone", result.stderr)
         self.assertIn("notes must be a string", result.stderr)
 
+    def test_unhashable_enum_values_are_reported_instead_of_crashing(self):
+        invalid = record("sample-1", "source-1")
+        invalid["split"] = ["train"]
+        invalid["content_family"] = {"name": "photograph"}
+        invalid["source_license"]["kind"] = ["creator_owned"]
+        result = self.run_validator([invalid])
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("unsupported split", result.stderr)
+        self.assertIn("unsupported content_family", result.stderr)
+        self.assertIn("source_license.kind", result.stderr)
+
 
 if __name__ == "__main__":
     unittest.main()

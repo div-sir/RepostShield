@@ -6,7 +6,8 @@
 - source-level train/calibration/holdout assignment from a frozen seed;
 - EXIF-aware dimensions, duplicate-byte and animated-source rejection;
 - `dataset-intake` and `dataset-validate` CLI commands;
-- 35 unit and end-to-end tests.
+- `dataset-observe` platform lineage ingestion;
+- 43 unit and end-to-end tests.
 
 ## Completed for 0.1.0a4
 

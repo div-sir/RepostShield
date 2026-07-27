@@ -2,12 +2,17 @@
 
 ## Unreleased
 
+- Added `dataset-observe`, its Python API and a source-checkout tool for
+  deterministically appending sanitized platform download/capture records while
+  retaining source-level split and operation lineage.
+- Allowed `platform_holdout` to be explicitly frozen during private source
+  intake; automatic HMAC assignment remains train/calibration/holdout.
 - Added a Python API and `dataset-intake` CLI for converting private source
   inventories into sanitized JSONL manifests.
 - Added opaque source IDs, deterministic HMAC-based source-level splits,
   source hashing, EXIF-aware dimensions and duplicate/animation rejection.
 - Added the `dataset-validate` CLI and retained the standalone validator tool.
-- Expanded the test suite from 27 to 35 tests.
+- Expanded the test suite from 27 to 43 tests.
 
 ## 0.1.0a4 - 2026-07-21
 

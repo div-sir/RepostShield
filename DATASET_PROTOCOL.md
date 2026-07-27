@@ -11,6 +11,8 @@ Create and validate the source intake manifest with:
 ```bash
 repostshield dataset-intake private/inventory.jsonl data/manifest.jsonl \
   --split-seed frozen-study-seed-2026-01
+repostshield dataset-observe data/manifest.jsonl \
+  private/platform-observations.jsonl data/manifest-with-platform.jsonl
 repostshield dataset-validate data/manifest.jsonl
 ```
 
@@ -36,6 +38,11 @@ For every source, generate a balanced subset rather than every combination:
 - geometry: crop, resize down/up, letterbox and rotation;
 - edits: color, sharpening, blur, noise, metadata stripping and watermark overlay;
 - platform captures: each platform/app version is its own held-out pipeline.
+
+Platform sources must be explicitly assigned to `platform_holdout` in the
+private intake inventory before upload. Download/capture paths remain in a
+private observation inventory and are appended with `dataset-observe`; later
+reposts use the previous opaque sample ID as their parent.
 
 Store an immutable JSONL manifest with source ID, split, encoder versions,
 ordered operations and parameters. Hash both source and output bytes.

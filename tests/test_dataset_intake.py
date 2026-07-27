@@ -12,6 +12,7 @@ from repostshield.dataset import (
     DatasetIntakeError,
     assign_source_split,
     build_intake_manifest,
+    build_roundtrip_manifest,
     validate_manifest,
     write_manifest,
 )
@@ -185,6 +186,281 @@ class DatasetIntakeTests(unittest.TestCase):
                 "a" * 64,
                 "seed",
                 {"train": 0.8, "holdout": 0.2},
+            )
+
+    def test_platform_holdout_can_be_explicitly_frozen_at_intake(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            image_path = root / "private-creator-name.png"
+            Image.new("RGB", (128, 160), "navy").save(image_path)
+            inventory = root / "inventory.jsonl"
+            write_inventory(inventory, [
+                inventory_entry(image_path.name, split="platform_holdout"),
+            ])
+
+            record = build_intake_manifest(
+                inventory, split_seed="fixed-seed")[0]
+
+            self.assertEqual(record["split"], "platform_holdout")
+            self.assertNotIn(image_path.name, json.dumps(record))
+
+    def test_roundtrip_observation_is_deterministic_and_sanitized(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / "private-source.png"
+            downloaded = root / "creator-name-downloaded.webp"
+            Image.new("RGB", (160, 128), "purple").save(source)
+            Image.new("RGB", (80, 64), "purple").save(
+                downloaded, "WEBP", quality=70)
+            inventory = root / "inventory.jsonl"
+            manifest = root / "manifest.jsonl"
+            observations = root / "observations.jsonl"
+            write_inventory(inventory, [
+                inventory_entry(source.name, split="platform_holdout"),
+            ])
+            base = build_intake_manifest(inventory, split_seed="fixed-seed")
+            write_manifest(base, manifest)
+            write_inventory(observations, [{
+                "path": downloaded.name,
+                "parent_sample_id": base[0]["sample_id"],
+                "platform": {
+                    "name": "Example Platform",
+                    "app_version": "1.2.3",
+                    "os": "Test OS",
+                    "device": "test-device-class",
+                    "captured_at": "2026-07-27T12:00:00+08:00",
+                },
+                "operations": [{
+                    "name": "manual_download",
+                    "parameters": {"surface": "normal-user-path"},
+                }],
+            }])
+
+            first = build_roundtrip_manifest(manifest, observations)
+            second = build_roundtrip_manifest(manifest, observations)
+
+            self.assertEqual(first, second)
+            self.assertEqual(len(first), 2)
+            observed = next(row for row in first if row.get("platform") is not None)
+            self.assertEqual(observed["split"], "platform_holdout")
+            self.assertEqual((observed["width"], observed["height"]), (80, 64))
+            self.assertEqual(
+                [operation["name"] for operation in observed["operations"]][-2:],
+                ["manual_download", "platform_round_trip"],
+            )
+            self.assertEqual(
+                observed["operations"][-1]["parameters"]["parent_sample_id"],
+                base[0]["sample_id"],
+            )
+            rendered = json.dumps(first)
+            self.assertNotIn(downloaded.name, rendered)
+            self.assertNotIn(source.name, rendered)
+
+    def test_roundtrip_requires_frozen_platform_holdout_parent(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / "source.png"
+            downloaded = root / "downloaded.jpg"
+            Image.new("RGB", (128, 128), "black").save(source)
+            Image.new("RGB", (128, 128), "gray").save(downloaded)
+            inventory = root / "inventory.jsonl"
+            manifest = root / "manifest.jsonl"
+            observations = root / "observations.jsonl"
+            write_inventory(inventory, [
+                inventory_entry(source.name, split="holdout"),
+            ])
+            base = build_intake_manifest(inventory, split_seed="fixed-seed")
+            write_manifest(base, manifest)
+            write_inventory(observations, [{
+                "path": downloaded.name,
+                "parent_sample_id": base[0]["sample_id"],
+                "platform": {
+                    "name": "Example",
+                    "captured_at": "2026-07-27T04:00:00Z",
+                },
+            }])
+
+            with self.assertRaisesRegex(
+                DatasetIntakeError, "must use platform_holdout"
+            ):
+                build_roundtrip_manifest(manifest, observations)
+
+    def test_roundtrip_rejects_duplicate_and_invalid_observations(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / "source.png"
+            downloaded = root / "downloaded.png"
+            Image.new("RGB", (128, 128), "black").save(source)
+            Image.new("RGB", (128, 128), "white").save(downloaded)
+            inventory = root / "inventory.jsonl"
+            manifest = root / "manifest.jsonl"
+            observations = root / "observations.jsonl"
+            write_inventory(inventory, [
+                inventory_entry(source.name, split="platform_holdout"),
+            ])
+            base = build_intake_manifest(inventory, split_seed="fixed-seed")
+            write_manifest(base, manifest)
+            row = {
+                "path": downloaded.name,
+                "parent_sample_id": base[0]["sample_id"],
+                "platform": {
+                    "name": "Example",
+                    "captured_at": "2026-07-27T04:00:00Z",
+                },
+            }
+            write_inventory(observations, [row, row])
+            with self.assertRaisesRegex(
+                DatasetIntakeError, "duplicate platform observation"
+            ):
+                build_roundtrip_manifest(manifest, observations)
+
+            invalid = dict(row)
+            invalid["platform"] = {
+                "name": "Example",
+                "captured_at": "2026-07-27",
+            }
+            write_inventory(observations, [invalid])
+            with self.assertRaisesRegex(
+                DatasetIntakeError, "ISO 8601 timezone"
+            ):
+                build_roundtrip_manifest(manifest, observations)
+
+    def test_dataset_observe_cli_writes_a_valid_combined_manifest(self):
+        with tempfile.TemporaryDirectory() as directory, \
+                contextlib.redirect_stdout(io.StringIO()) as output:
+            root = Path(directory)
+            source = root / "source.png"
+            downloaded = root / "downloaded.jpg"
+            Image.new("RGB", (160, 128), "teal").save(source)
+            Image.new("RGB", (128, 96), "teal").save(
+                downloaded, "JPEG", quality=65)
+            inventory = root / "inventory.jsonl"
+            manifest = root / "manifest.jsonl"
+            observations = root / "observations.jsonl"
+            combined = root / "combined.jsonl"
+            write_inventory(inventory, [
+                inventory_entry(source.name, split="platform_holdout"),
+            ])
+            base = build_intake_manifest(inventory, split_seed="fixed-seed")
+            write_manifest(base, manifest)
+            write_inventory(observations, [{
+                "path": downloaded.name,
+                "parent_sample_id": base[0]["sample_id"],
+                "platform": {
+                    "name": "Example",
+                    "captured_at": "2026-07-27T04:00:00Z",
+                },
+            }])
+
+            self.assertEqual(main([
+                "dataset-observe",
+                str(manifest),
+                str(observations),
+                str(combined),
+            ]), 0)
+            summary, errors = validate_manifest(combined)
+            self.assertFalse(errors)
+            self.assertEqual(summary["records"], 2)
+            self.assertIn('"records": 2', output.getvalue())
+
+    def test_dataset_observe_never_overwrites_an_observed_image(self):
+        with tempfile.TemporaryDirectory() as directory, \
+                contextlib.redirect_stdout(io.StringIO()):
+            root = Path(directory)
+            source = root / "source.png"
+            downloaded = root / "downloaded.png"
+            Image.new("RGB", (128, 128), "red").save(source)
+            Image.new("RGB", (128, 128), "blue").save(downloaded)
+            inventory = root / "inventory.jsonl"
+            manifest = root / "manifest.jsonl"
+            observations = root / "observations.jsonl"
+            write_inventory(inventory, [
+                inventory_entry(source.name, split="platform_holdout"),
+            ])
+            base = build_intake_manifest(inventory, split_seed="fixed-seed")
+            write_manifest(base, manifest)
+            write_inventory(observations, [{
+                "path": downloaded.name,
+                "parent_sample_id": base[0]["sample_id"],
+                "platform": {
+                    "name": "Example",
+                    "captured_at": "2026-07-27T04:00:00Z",
+                },
+            }])
+            original_bytes = downloaded.read_bytes()
+
+            with self.assertRaisesRegex(SystemExit, "must not overwrite"):
+                main([
+                    "dataset-observe",
+                    str(manifest),
+                    str(observations),
+                    str(downloaded),
+                    "--force",
+                ])
+            self.assertEqual(downloaded.read_bytes(), original_bytes)
+
+    def test_second_roundtrip_inherits_the_first_operation_chain(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / "source.png"
+            first_download = root / "first.jpg"
+            second_download = root / "second.webp"
+            Image.new("RGB", (192, 160), "gold").save(source)
+            Image.new("RGB", (144, 120), "gold").save(
+                first_download, "JPEG", quality=70)
+            Image.new("RGB", (96, 80), "gold").save(
+                second_download, "WEBP", quality=55)
+            inventory = root / "inventory.jsonl"
+            manifest = root / "manifest.jsonl"
+            first_observations = root / "first-observations.jsonl"
+            first_manifest = root / "first-manifest.jsonl"
+            second_observations = root / "second-observations.jsonl"
+            write_inventory(inventory, [
+                inventory_entry(source.name, split="platform_holdout"),
+            ])
+            base = build_intake_manifest(inventory, split_seed="fixed-seed")
+            write_manifest(base, manifest)
+            write_inventory(first_observations, [{
+                "path": first_download.name,
+                "parent_sample_id": base[0]["sample_id"],
+                "platform": {
+                    "name": "First Platform",
+                    "captured_at": "2026-07-27T04:00:00Z",
+                },
+            }])
+            first = build_roundtrip_manifest(manifest, first_observations)
+            write_manifest(first, first_manifest)
+            first_record = next(
+                row for row in first if row.get("platform") is not None)
+            write_inventory(second_observations, [{
+                "path": second_download.name,
+                "parent_sample_id": first_record["sample_id"],
+                "platform": {
+                    "name": "Second Platform",
+                    "captured_at": "2026-07-27T05:00:00Z",
+                },
+            }])
+
+            second = build_roundtrip_manifest(
+                first_manifest, second_observations)
+            second_record = next(
+                row for row in second
+                if row.get("platform", {}).get("name") == "Second Platform"
+            )
+
+            roundtrips = [
+                operation for operation in second_record["operations"]
+                if operation["name"] == "platform_round_trip"
+            ]
+            self.assertEqual(len(roundtrips), 2)
+            self.assertEqual(
+                roundtrips[-1]["parameters"]["parent_sample_id"],
+                first_record["sample_id"],
+            )
+            self.assertEqual(
+                [operation["parameters"]["output_format"]
+                 for operation in roundtrips],
+                ["jpeg", "webp"],
             )
 
 

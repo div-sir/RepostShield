@@ -10,7 +10,8 @@ from pathlib import Path
 from PIL import Image, ImageOps
 
 from .dataset import (
-    DatasetIntakeError, build_intake_manifest, validate_manifest, write_manifest,
+    DatasetIntakeError, build_intake_manifest, build_roundtrip_manifest,
+    validate_manifest, write_manifest,
 )
 from .fingerprint import (
     ALGORITHM, MAX_IMAGE_PIXELS, embed_fingerprint, fingerprint_id,
@@ -253,6 +254,39 @@ def dataset_validate(args) -> int:
     return 0 if not errors else 1
 
 
+def dataset_observe(args) -> int:
+    _require_distinct((
+        args.manifest,
+        args.observations,
+        args.output,
+        args.json_output,
+    ))
+    _refuse_overwrite((args.output, args.json_output), args.force)
+    try:
+        records = build_roundtrip_manifest(
+            args.manifest,
+            args.observations,
+            reserved_paths=(
+                args.manifest,
+                args.observations,
+                args.output,
+                args.json_output,
+            ),
+        )
+        write_manifest(records, args.output, force=args.force)
+    except DatasetIntakeError as exc:
+        raise SystemExit(str(exc)) from exc
+    summary, errors = validate_manifest(args.output)
+    output = {
+        "manifest": str(args.output),
+        "base_manifest": str(args.manifest),
+        **summary,
+        "errors": errors,
+    }
+    _emit(output, args.json_output)
+    return 0 if not errors else 1
+
+
 def parser() -> argparse.ArgumentParser:
     root = argparse.ArgumentParser(prog="repostshield")
     commands = root.add_subparsers(dest="command", required=True)
@@ -302,6 +336,19 @@ def parser() -> argparse.ArgumentParser:
     p.add_argument("--json-output")
     p.add_argument("--force", action="store_true")
     p.set_defaults(func=dataset_intake)
+    p = commands.add_parser(
+        "dataset-observe",
+        help="append sanitized platform round-trip observations to a manifest",
+    )
+    p.add_argument("manifest", help="validated base JSONL manifest")
+    p.add_argument(
+        "observations",
+        help="private JSONL inventory of downloaded or captured images",
+    )
+    p.add_argument("output", help="new combined JSONL manifest")
+    p.add_argument("--json-output")
+    p.add_argument("--force", action="store_true")
+    p.set_defaults(func=dataset_observe)
     p = commands.add_parser(
         "dataset-validate",
         help="validate a dataset JSONL manifest and summarize its strata",
