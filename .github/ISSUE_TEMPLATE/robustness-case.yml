@@ -1,0 +1,47 @@
+name: Robustness case
+description: Report a transformation that removes or falsely detects a fingerprint.
+title: "[Robustness] "
+labels: ["robustness"]
+body:
+  - type: markdown
+    attributes:
+      value: Submit only images you own or may redistribute. Never include secret keys.
+  - type: input
+    id: version
+    attributes:
+      label: RepostShield version and algorithm
+      placeholder: 0.1.0a4 / rs-dct-qim-v2
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: Failure type
+      options:
+        - False negative
+        - False positive
+        - Excessive visible distortion
+        - Performance or memory failure
+    validations:
+      required: true
+  - type: textarea
+    id: content
+    attributes:
+      label: Content description
+      description: Describe dimensions, format, transparency, and content family.
+    validations:
+      required: true
+  - type: textarea
+    id: operations
+    attributes:
+      label: Ordered transformation pipeline
+      description: Include encoder, quality, resize, crop, rotation, platform, app, OS, and versions.
+    validations:
+      required: true
+  - type: textarea
+    id: scores
+    attributes:
+      label: Verification output
+      description: Remove creator identity or other personal data before posting.
+    validations:
+      required: true

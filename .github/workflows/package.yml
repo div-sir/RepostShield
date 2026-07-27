@@ -1,0 +1,39 @@
+name: package
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install build tools
+        run: python -m pip install build twine
+      - name: Build distributions
+        run: |
+          export SOURCE_DATE_EPOCH="$(git log -1 --pretty=%ct)"
+          python -m build
+          python tools/normalize_sdist.py dist/*.tar.gz
+      - name: Check package metadata
+        run: python -m twine check dist/*
+      - name: Install wheel
+        run: python -m pip install dist/*.whl
+      - name: Verify installed package
+        run: |
+          python -m pip check
+          python -c "import repostshield; print(repostshield.__version__)"
+          python -W error::ResourceWarning -m unittest discover -s tests -v
+      - uses: actions/upload-artifact@v4
+        with:
+          name: python-distributions
+          path: dist/*
+          if-no-files-found: error

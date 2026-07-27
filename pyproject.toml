@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "repostshield"
+version = "0.1.0a4"
+description = "Experimental keyed image fingerprinting and signed provenance toolkit"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{name = "RepostShield contributors"}]
+keywords = ["image fingerprinting", "watermarking", "provenance", "copyright"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Programming Language :: Python :: 3",
+  "Topic :: Multimedia :: Graphics",
+  "Topic :: Security :: Cryptography",
+]
+dependencies = [
+  "numpy>=2.0",
+  "Pillow>=12.0",
+  "scipy>=1.15",
+  "cryptography>=45.0",
+]
+
+[project.optional-dependencies]
+research = ["scikit-learn>=1.8"]
+release = ["build>=1.2", "twine>=6.0"]
+
+[project.urls]
+Homepage = "https://github.com/div-sir/RepostShield"
+Documentation = "https://github.com/div-sir/RepostShield/tree/main/docs"
+Repository = "https://github.com/div-sir/RepostShield"
+Issues = "https://github.com/div-sir/RepostShield/issues"
+Changelog = "https://github.com/div-sir/RepostShield/blob/main/CHANGELOG.md"
+
+[project.scripts]
+repostshield = "repostshield.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

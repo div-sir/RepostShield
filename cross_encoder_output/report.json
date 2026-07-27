@@ -1,0 +1,43 @@
+{
+  "protocol": "train Pillow final JPEG; test ImageMagick final JPEG",
+  "source_grouped": true,
+  "same_or_near_quality": true,
+  "accuracy": 0.5222222222222223,
+  "confusion_matrix": [
+    [
+      32,
+      8,
+      20
+    ],
+    [
+      36,
+      4,
+      20
+    ],
+    [
+      2,
+      0,
+      58
+    ]
+  ],
+  "recompression_auc": 0.688125,
+  "fpr_tpr": {
+    "0.7": {
+      "fpr": 0.2,
+      "tpr": 0.5333333333333333
+    },
+    "0.8": {
+      "fpr": 0.03333333333333333,
+      "tpr": 0.23333333333333334
+    },
+    "0.85": {
+      "fpr": 0.0,
+      "tpr": 0.09166666666666666
+    },
+    "0.9": {
+      "fpr": 0.0,
+      "tpr": 0.016666666666666666
+    }
+  },
+  "interpretation": "Measures final-encoder transfer, not platform accuracy."
+}

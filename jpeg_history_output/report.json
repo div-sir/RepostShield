@@ -1,0 +1,367 @@
+{
+  "train_samples": 780,
+  "test_samples": 300,
+  "labels": [
+    "single",
+    "double_aligned",
+    "double_nonaligned"
+  ],
+  "confusion_matrix": [
+    [
+      64,
+      1,
+      35
+    ],
+    [
+      23,
+      65,
+      12
+    ],
+    [
+      31,
+      3,
+      66
+    ]
+  ],
+  "classification_report": {
+    "single": {
+      "precision": 0.5423728813559322,
+      "recall": 0.64,
+      "f1-score": 0.5871559633027523,
+      "support": 100.0
+    },
+    "double_aligned": {
+      "precision": 0.9420289855072463,
+      "recall": 0.65,
+      "f1-score": 0.7692307692307693,
+      "support": 100.0
+    },
+    "double_nonaligned": {
+      "precision": 0.584070796460177,
+      "recall": 0.66,
+      "f1-score": 0.6197183098591549,
+      "support": 100.0
+    },
+    "accuracy": 0.65,
+    "macro avg": {
+      "precision": 0.6894908877744519,
+      "recall": 0.65,
+      "f1-score": 0.6587016807975589,
+      "support": 300.0
+    },
+    "weighted avg": {
+      "precision": 0.6894908877744519,
+      "recall": 0.65,
+      "f1-score": 0.6587016807975589,
+      "support": 300.0
+    }
+  },
+  "example_errors": [
+    {
+      "label": "single",
+      "q2": 62,
+      "predicted": "double_nonaligned",
+      "probabilities": {
+        "single": 0.20557291666666666,
+        "double_aligned": 0.27192708333333343,
+        "double_nonaligned": 0.5225000000000002
+      }
+    },
+    {
+      "label": "single",
+      "q2": 62,
+      "predicted": "double_nonaligned",
+      "probabilities": {
+        "single": 0.25177083333333344,
+        "double_aligned": 0.3272916666666667,
+        "double_nonaligned": 0.4209375000000001
+      }
+    },
+    {
+      "label": "single",
+      "q2": 84,
+      "predicted": "double_nonaligned",
+      "probabilities": {
+        "single": 0.3861979166666667,
+        "double_aligned": 0.15078124999999998,
+        "double_nonaligned": 0.4630208333333333
+      }
+    },
+    {
+      "label": "single",
+      "q2": 84,
+      "predicted": "double_nonaligned",
+      "probabilities": {
+        "single": 0.3877604166666667,
+        "double_aligned": 0.17890625,
+        "double_nonaligned": 0.43333333333333324
+      }
+    },
+    {
+      "label": "single",
+      "q2": 89,
+      "predicted": "double_nonaligned",
+      "probabilities": {
+        "single": 0.4296875000000001,
+        "double_aligned": 0.07291666666666666,
+        "double_nonaligned": 0.4973958333333335
+      }
+    },
+    {
+      "label": "single",
+      "q2": 62,
+      "predicted": "double_nonaligned",
+      "probabilities": {
+        "single": 0.14895833333333336,
+        "double_aligned": 0.24749999999999991,
+        "double_nonaligned": 0.6035416666666668
+      }
+    },
+    {
+      "label": "single",
+      "q2": 87,
+      "predicted": "double_nonaligned",
+      "probabilities": {
+        "single": 0.25520833333333337,
+        "double_aligned": 0.1140625,
+        "double_nonaligned": 0.6307291666666667
+      }
+    },
+    {
+      "label": "single",
+      "q2": 86,
+      "predicted": "double_nonaligned",
+      "probabilities": {
+        "single": 0.37239583333333337,
+        "double_aligned": 0.11562499999999995,
+        "double_nonaligned": 0.5119791666666667
+      }
+    },
+    {
+      "label": "single",
+      "q2": 80,
+      "predicted": "double_nonaligned",
+      "probabilities": {
+        "single": 0.3513020833333333,
+        "double_aligned": 0.14036458333333338,
+        "double_nonaligned": 0.5083333333333334
+      }
+    },
+    {
+      "label": "single",
+      "q2": 62,
+      "predicted": "double_nonaligned",
+      "probabilities": {
+        "single": 0.23656250000000006,
+        "double_aligned": 0.29041666666666666,
+        "double_nonaligned": 0.47302083333333345
+      }
+    },
+    {
+      "label": "single",
+      "q2": 68,
+      "predicted": "double_nonaligned",
+      "probabilities": {
+        "single": 0.34479166666666655,
+        "double_aligned": 0.23437500000000006,
+        "double_nonaligned": 0.4208333333333331
+      }
+    },
+    {
+      "label": "single",
+      "q2": 62,
+      "predicted": "double_nonaligned",
+      "probabilities": {
+        "single": 0.31368303571428574,
+        "double_aligned": 0.32044642857142847,
+        "double_nonaligned": 0.3658705357142856
+      }
+    },
+    {
+      "label": "single",
+      "q2": 73,
+      "predicted": "double_nonaligned",
+      "probabilities": {
+        "single": 0.3661458333333333,
+        "double_aligned": 0.24270833333333336,
+        "double_nonaligned": 0.3911458333333333
+      }
+    },
+    {
+      "label": "single",
+      "q2": 89,
+      "predicted": "double_nonaligned",
+      "probabilities": {
+        "single": 0.45286458333333346,
+        "double_aligned": 0.08411458333333331,
+        "double_nonaligned": 0.4630208333333333
+      }
+    },
+    {
+      "label": "single",
+      "q2": 84,
+      "predicted": "double_nonaligned",
+      "probabilities": {
+        "single": 0.3140625,
+        "double_aligned": 0.16614583333333335,
+        "double_nonaligned": 0.5197916666666667
+      }
+    },
+    {
+      "label": "single",
+      "q2": 67,
+      "predicted": "double_nonaligned",
+      "probabilities": {
+        "single": 0.30390625000000004,
+        "double_aligned": 0.26588541666666665,
+        "double_nonaligned": 0.43020833333333314
+      }
+    },
+    {
+      "label": "single",
+      "q2": 74,
+      "predicted": "double_nonaligned",
+      "probabilities": {
+        "single": 0.3265625,
+        "double_aligned": 0.24479166666666666,
+        "double_nonaligned": 0.4286458333333335
+      }
+    },
+    {
+      "label": "single",
+      "q2": 64,
+      "predicted": "double_nonaligned",
+      "probabilities": {
+        "single": 0.37312500000000004,
+        "double_aligned": 0.15958333333333327,
+        "double_nonaligned": 0.46729166666666677
+      }
+    },
+    {
+      "label": "single",
+      "q2": 85,
+      "predicted": "double_nonaligned",
+      "probabilities": {
+        "single": 0.35234374999999996,
+        "double_aligned": 0.11197916666666663,
+        "double_nonaligned": 0.5356770833333331
+      }
+    },
+    {
+      "label": "single",
+      "q2": 67,
+      "predicted": "double_nonaligned",
+      "probabilities": {
+        "single": 0.29359375,
+        "double_aligned": 0.23505208333333338,
+        "double_nonaligned": 0.47135416666666663
+      }
+    },
+    {
+      "label": "single",
+      "q2": 68,
+      "predicted": "double_nonaligned",
+      "probabilities": {
+        "single": 0.4072916666666667,
+        "double_aligned": 0.16015625,
+        "double_nonaligned": 0.4325520833333333
+      }
+    },
+    {
+      "label": "single",
+      "q2": 62,
+      "predicted": "double_nonaligned",
+      "probabilities": {
+        "single": 0.17045386904761908,
+        "double_aligned": 0.41065476190476186,
+        "double_nonaligned": 0.4188913690476192
+      }
+    },
+    {
+      "label": "single",
+      "q2": 80,
+      "predicted": "double_nonaligned",
+      "probabilities": {
+        "single": 0.4119791666666666,
+        "double_aligned": 0.1015625,
+        "double_nonaligned": 0.4864583333333332
+      }
+    },
+    {
+      "label": "single",
+      "q2": 89,
+      "predicted": "double_nonaligned",
+      "probabilities": {
+        "single": 0.1916666666666667,
+        "double_aligned": 0.06979166666666667,
+        "double_nonaligned": 0.7385416666666667
+      }
+    },
+    {
+      "label": "single",
+      "q2": 62,
+      "predicted": "double_nonaligned",
+      "probabilities": {
+        "single": 0.31791666666666674,
+        "double_aligned": 0.22755208333333332,
+        "double_nonaligned": 0.4545312499999999
+      }
+    },
+    {
+      "label": "single",
+      "q2": 67,
+      "predicted": "double_nonaligned",
+      "probabilities": {
+        "single": 0.35598958333333325,
+        "double_aligned": 0.11822916666666665,
+        "double_nonaligned": 0.52578125
+      }
+    },
+    {
+      "label": "single",
+      "q2": 67,
+      "predicted": "double_nonaligned",
+      "probabilities": {
+        "single": 0.22953124999999996,
+        "double_aligned": 0.27046875000000015,
+        "double_nonaligned": 0.5000000000000001
+      }
+    },
+    {
+      "label": "single",
+      "q2": 83,
+      "predicted": "double_nonaligned",
+      "probabilities": {
+        "single": 0.39635416666666656,
+        "double_aligned": 0.19374999999999998,
+        "double_nonaligned": 0.40989583333333324
+      }
+    },
+    {
+      "label": "single",
+      "q2": 86,
+      "predicted": "double_nonaligned",
+      "probabilities": {
+        "single": 0.4203125000000001,
+        "double_aligned": 0.08958333333333332,
+        "double_nonaligned": 0.4901041666666668
+      }
+    },
+    {
+      "label": "single",
+      "q2": 71,
+      "predicted": "double_nonaligned",
+      "probabilities": {
+        "single": 0.3751041666666667,
+        "double_aligned": 0.24515625000000005,
+        "double_nonaligned": 0.37973958333333324
+      }
+    }
+  ],
+  "limitations": [
+    "Synthetic scenes only",
+    "Pillow/libjpeg-turbo encoding only",
+    "JPEG-to-JPEG histories only",
+    "No camera, screenshot, WebP, AVIF, or social-platform samples yet"
+  ]
+}

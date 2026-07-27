@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://repostshield.dev/schema/dataset-manifest/v1",
+  "title": "RepostShield dataset manifest record v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "sample_id",
+    "source_id",
+    "split",
+    "content_family",
+    "source_sha256",
+    "output_sha256",
+    "width",
+    "height",
+    "source_license",
+    "operations"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "sample_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "source_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "split": {
+      "enum": ["train", "calibration", "holdout", "platform_holdout"]
+    },
+    "content_family": {
+      "enum": [
+        "photograph",
+        "digital_illustration",
+        "flat_art",
+        "line_art",
+        "comic",
+        "texture",
+        "low_contrast",
+        "screenshot",
+        "other"
+      ]
+    },
+    "source_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "output_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "width": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "height": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "source_license": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "redistribution_allowed"],
+      "properties": {
+        "kind": {
+          "enum": [
+            "creator_owned",
+            "permissive_license",
+            "public_domain",
+            "private_consent"
+          ]
+        },
+        "redistribution_allowed": {
+          "type": "boolean"
+        },
+        "license_name": {
+          "type": ["string", "null"]
+        },
+        "license_url": {
+          "type": ["string", "null"]
+        },
+        "consent_record": {
+          "type": ["string", "null"]
+        }
+      }
+    },
+    "operations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "parameters": {
+            "type": "object"
+          },
+          "software": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "version"],
+            "properties": {
+              "name": {"type": "string", "minLength": 1},
+              "version": {"type": "string", "minLength": 1}
+            }
+          }
+        }
+      }
+    },
+    "platform": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["name", "captured_at"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "app_version": {"type": ["string", "null"]},
+        "os": {"type": ["string", "null"]},
+        "device": {"type": ["string", "null"]},
+        "captured_at": {"type": "string", "format": "date-time"}
+      }
+    },
+    "notes": {
+      "type": "string",
+      "maxLength": 2000
+    }
+  }
+}

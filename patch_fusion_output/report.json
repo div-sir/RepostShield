@@ -1,0 +1,168 @@
+{
+  "model": "patch residual + local DCT ExtraTrees",
+  "train_source_scenes": 240,
+  "feature_count": 89,
+  "patches_per_image": 49,
+  "patch_vote": {
+    "in_distribution": {
+      "accuracy": 0.5777777777777777,
+      "confusion_matrix": [
+        [
+          33,
+          8,
+          19
+        ],
+        [
+          16,
+          22,
+          22
+        ],
+        [
+          8,
+          3,
+          49
+        ]
+      ],
+      "recompression_auc": 0.7222222222222223,
+      "fpr_tpr": {
+        "0.7": {
+          "fpr": 0.2,
+          "tpr": 0.48333333333333334
+        },
+        "0.8": {
+          "fpr": 0.03333333333333333,
+          "tpr": 0.125
+        },
+        "0.85": {
+          "fpr": 0.016666666666666666,
+          "tpr": 0.05
+        },
+        "0.9": {
+          "fpr": 0.0,
+          "tpr": 0.03333333333333333
+        }
+      }
+    },
+    "stress_same_quality_and_rescale": {
+      "accuracy": 0.5111111111111111,
+      "confusion_matrix": [
+        [
+          31,
+          3,
+          26
+        ],
+        [
+          28,
+          7,
+          25
+        ],
+        [
+          4,
+          2,
+          54
+        ]
+      ],
+      "recompression_auc": 0.6315972222222221,
+      "fpr_tpr": {
+        "0.7": {
+          "fpr": 0.31666666666666665,
+          "tpr": 0.49166666666666664
+        },
+        "0.8": {
+          "fpr": 0.08333333333333333,
+          "tpr": 0.06666666666666667
+        },
+        "0.85": {
+          "fpr": 0.0,
+          "tpr": 0.008333333333333333
+        },
+        "0.9": {
+          "fpr": 0.0,
+          "tpr": 0.0
+        }
+      }
+    }
+  },
+  "image_distribution_fusion": {
+    "summary_feature_count": 356,
+    "in_distribution": {
+      "accuracy": 0.6611111111111111,
+      "confusion_matrix": [
+        [
+          34,
+          9,
+          17
+        ],
+        [
+          12,
+          30,
+          18
+        ],
+        [
+          3,
+          2,
+          55
+        ]
+      ],
+      "recompression_auc": 0.8206944444444445,
+      "fpr_tpr": {
+        "0.7": {
+          "fpr": 0.15,
+          "tpr": 0.6583333333333333
+        },
+        "0.8": {
+          "fpr": 0.05,
+          "tpr": 0.2916666666666667
+        },
+        "0.85": {
+          "fpr": 0.03333333333333333,
+          "tpr": 0.075
+        },
+        "0.9": {
+          "fpr": 0.0,
+          "tpr": 0.03333333333333333
+        }
+      }
+    },
+    "stress_same_quality_and_rescale": {
+      "accuracy": 0.5444444444444444,
+      "confusion_matrix": [
+        [
+          31,
+          8,
+          21
+        ],
+        [
+          29,
+          9,
+          22
+        ],
+        [
+          2,
+          0,
+          58
+        ]
+      ],
+      "recompression_auc": 0.7005555555555555,
+      "fpr_tpr": {
+        "0.7": {
+          "fpr": 0.21666666666666667,
+          "tpr": 0.5166666666666667
+        },
+        "0.8": {
+          "fpr": 0.016666666666666666,
+          "tpr": 0.2
+        },
+        "0.85": {
+          "fpr": 0.0,
+          "tpr": 0.075
+        },
+        "0.9": {
+          "fpr": 0.0,
+          "tpr": 0.0
+        }
+      }
+    }
+  },
+  "warning": "Synthetic Pillow JPEG results are feasibility evidence, not deployment accuracy."
+}

@@ -1,0 +1,32 @@
+include CHANGELOG.md
+include CONTRIBUTING.md
+include DATASET_PROTOCOL.md
+include LICENSE
+include MODEL_CARD.md
+include README.md
+include RELEASE_CHECKLIST.md
+include SECURITY.md
+include requirements.txt
+recursive-include docs *.md
+recursive-include tests *.py
+recursive-include tools *.py
+recursive-include schemas *.json
+recursive-include .github *.yml *.md
+include attack_matrix_test.py
+include carrier_position_ablation.py
+include cross_encoder_test.py
+include fingerprint_attack_benchmark.py
+include fingerprint_false_positive_calibration.py
+include fingerprint_parameter_sweep.py
+include fingerprint_performance_benchmark.py
+include jpeg_history_detector.py
+include patch_fusion_detector.py
+include repeated_validation.py
+include strict_generality_benchmark.py
+recursive-include attack_matrix_output *.json
+recursive-include cross_encoder_output *.json
+recursive-include fingerprint_benchmark_output *.json
+recursive-include jpeg_history_output *.json
+recursive-include patch_fusion_output *.json
+recursive-include repeated_validation_output *.json
+recursive-include strict_benchmark_output *.json *.md

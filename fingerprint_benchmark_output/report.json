@@ -1,0 +1,409 @@
+{
+  "protocol": {
+    "cohorts": 3,
+    "sources_per_cohort": 50,
+    "positive_attack_samples": 2550,
+    "negative_controls": 300,
+    "bit_threshold": 0.8,
+    "carrier_threshold": 0.72,
+    "geometry_search": true,
+    "strength": 28.0,
+    "algorithm": "rs-dct-qim-v2",
+    "repetitions": 20
+  },
+  "visual_quality": {
+    "psnr_mean_db": 39.55690939279825,
+    "psnr_min_db": 38.174402882308364
+  },
+  "per_attack": {
+    "clean": {
+      "detection_rate_mean": 1.0,
+      "detection_rate_min_cohort": 1.0,
+      "detection_rate_max_cohort": 1.0,
+      "score_mean": 1.0,
+      "score_cohort_std": 0.0
+    },
+    "jpeg_q85": {
+      "detection_rate_mean": 1.0,
+      "detection_rate_min_cohort": 1.0,
+      "detection_rate_max_cohort": 1.0,
+      "score_mean": 1.0,
+      "score_cohort_std": 0.0
+    },
+    "jpeg_q65": {
+      "detection_rate_mean": 1.0,
+      "detection_rate_min_cohort": 1.0,
+      "detection_rate_max_cohort": 1.0,
+      "score_mean": 1.0,
+      "score_cohort_std": 0.0
+    },
+    "double_jpeg_85_70": {
+      "detection_rate_mean": 1.0,
+      "detection_rate_min_cohort": 1.0,
+      "detection_rate_max_cohort": 1.0,
+      "score_mean": 1.0,
+      "score_cohort_std": 0.0
+    },
+    "webp_q75_then_jpeg85": {
+      "detection_rate_mean": 1.0,
+      "detection_rate_min_cohort": 1.0,
+      "detection_rate_max_cohort": 1.0,
+      "score_mean": 0.9814583333333333,
+      "score_cohort_std": 0.0027559909490255845
+    },
+    "avif_q70_then_jpeg85": {
+      "detection_rate_mean": 1.0,
+      "detection_rate_min_cohort": 1.0,
+      "detection_rate_max_cohort": 1.0,
+      "score_mean": 1.0,
+      "score_cohort_std": 0.0
+    },
+    "resize_75pct": {
+      "detection_rate_mean": 1.0,
+      "detection_rate_min_cohort": 1.0,
+      "detection_rate_max_cohort": 1.0,
+      "score_mean": 1.0,
+      "score_cohort_std": 0.0
+    },
+    "screenshot_like": {
+      "detection_rate_mean": 1.0,
+      "detection_rate_min_cohort": 1.0,
+      "detection_rate_max_cohort": 1.0,
+      "score_mean": 1.0,
+      "score_cohort_std": 0.0
+    },
+    "crop_6pct_and_restore": {
+      "detection_rate_mean": 1.0,
+      "detection_rate_min_cohort": 1.0,
+      "detection_rate_max_cohort": 1.0,
+      "score_mean": 0.9986805555555556,
+      "score_cohort_std": 0.0022853448155423055
+    },
+    "crop_left_6pct_and_restore": {
+      "detection_rate_mean": 1.0,
+      "detection_rate_min_cohort": 1.0,
+      "detection_rate_max_cohort": 1.0,
+      "score_mean": 0.9782638888888888,
+      "score_cohort_std": 0.0017471868924179225
+    },
+    "crop_top_left_3pct_and_restore": {
+      "detection_rate_mean": 1.0,
+      "detection_rate_min_cohort": 1.0,
+      "detection_rate_max_cohort": 1.0,
+      "score_mean": 0.9702777777777779,
+      "score_cohort_std": 0.0042149974737482184
+    },
+    "rotate_1deg": {
+      "detection_rate_mean": 1.0,
+      "detection_rate_min_cohort": 1.0,
+      "detection_rate_max_cohort": 1.0,
+      "score_mean": 0.888888888888889,
+      "score_cohort_std": 0.016594025726592625
+    },
+    "rotate_3deg": {
+      "detection_rate_mean": 1.0,
+      "detection_rate_min_cohort": 1.0,
+      "detection_rate_max_cohort": 1.0,
+      "score_mean": 0.9979166666666667,
+      "score_cohort_std": 0.0036084391824351483
+    },
+    "perspective_horizontal": {
+      "detection_rate_mean": 1.0,
+      "detection_rate_min_cohort": 1.0,
+      "detection_rate_max_cohort": 1.0,
+      "score_mean": 0.9652777777777778,
+      "score_cohort_std": 0.010937665342665475
+    },
+    "perspective_diagonal": {
+      "detection_rate_mean": 1.0,
+      "detection_rate_min_cohort": 1.0,
+      "detection_rate_max_cohort": 1.0,
+      "score_mean": 0.8715972222222222,
+      "score_cohort_std": 0.00830812158428472
+    },
+    "blur_0_6": {
+      "detection_rate_mean": 1.0,
+      "detection_rate_min_cohort": 1.0,
+      "detection_rate_max_cohort": 1.0,
+      "score_mean": 1.0,
+      "score_cohort_std": 0.0
+    },
+    "contrast_1_15": {
+      "detection_rate_mean": 1.0,
+      "detection_rate_min_cohort": 1.0,
+      "detection_rate_max_cohort": 1.0,
+      "score_mean": 1.0,
+      "score_cohort_std": 0.0
+    }
+  },
+  "cohorts": [
+    {
+      "clean": {
+        "detection_rate_at_threshold": 1.0,
+        "mean_score": 1.0,
+        "min_score": 1.0
+      },
+      "jpeg_q85": {
+        "detection_rate_at_threshold": 1.0,
+        "mean_score": 1.0,
+        "min_score": 1.0
+      },
+      "jpeg_q65": {
+        "detection_rate_at_threshold": 1.0,
+        "mean_score": 1.0,
+        "min_score": 1.0
+      },
+      "double_jpeg_85_70": {
+        "detection_rate_at_threshold": 1.0,
+        "mean_score": 1.0,
+        "min_score": 1.0
+      },
+      "webp_q75_then_jpeg85": {
+        "detection_rate_at_threshold": 1.0,
+        "mean_score": 0.9845833333333333,
+        "min_score": 0.8958333333333334
+      },
+      "avif_q70_then_jpeg85": {
+        "detection_rate_at_threshold": 1.0,
+        "mean_score": 1.0,
+        "min_score": 1.0
+      },
+      "resize_75pct": {
+        "detection_rate_at_threshold": 1.0,
+        "mean_score": 1.0,
+        "min_score": 1.0
+      },
+      "screenshot_like": {
+        "detection_rate_at_threshold": 1.0,
+        "mean_score": 1.0,
+        "min_score": 1.0
+      },
+      "crop_6pct_and_restore": {
+        "detection_rate_at_threshold": 1.0,
+        "mean_score": 1.0,
+        "min_score": 1.0
+      },
+      "crop_left_6pct_and_restore": {
+        "detection_rate_at_threshold": 1.0,
+        "mean_score": 0.9791666666666665,
+        "min_score": 0.7395833333333334
+      },
+      "crop_top_left_3pct_and_restore": {
+        "detection_rate_at_threshold": 1.0,
+        "mean_score": 0.9725,
+        "min_score": 0.6770833333333334
+      },
+      "rotate_1deg": {
+        "detection_rate_at_threshold": 1.0,
+        "mean_score": 0.8877083333333333,
+        "min_score": 0.75
+      },
+      "rotate_3deg": {
+        "detection_rate_at_threshold": 1.0,
+        "mean_score": 1.0,
+        "min_score": 1.0
+      },
+      "perspective_horizontal": {
+        "detection_rate_at_threshold": 1.0,
+        "mean_score": 0.9543750000000002,
+        "min_score": 0.6979166666666666
+      },
+      "perspective_diagonal": {
+        "detection_rate_at_threshold": 1.0,
+        "mean_score": 0.8627083333333334,
+        "min_score": 0.7291666666666666
+      },
+      "blur_0_6": {
+        "detection_rate_at_threshold": 1.0,
+        "mean_score": 1.0,
+        "min_score": 1.0
+      },
+      "contrast_1_15": {
+        "detection_rate_at_threshold": 1.0,
+        "mean_score": 1.0,
+        "min_score": 1.0
+      }
+    },
+    {
+      "clean": {
+        "detection_rate_at_threshold": 1.0,
+        "mean_score": 1.0,
+        "min_score": 1.0
+      },
+      "jpeg_q85": {
+        "detection_rate_at_threshold": 1.0,
+        "mean_score": 1.0,
+        "min_score": 1.0
+      },
+      "jpeg_q65": {
+        "detection_rate_at_threshold": 1.0,
+        "mean_score": 1.0,
+        "min_score": 1.0
+      },
+      "double_jpeg_85_70": {
+        "detection_rate_at_threshold": 1.0,
+        "mean_score": 1.0,
+        "min_score": 1.0
+      },
+      "webp_q75_then_jpeg85": {
+        "detection_rate_at_threshold": 1.0,
+        "mean_score": 0.9804166666666666,
+        "min_score": 0.875
+      },
+      "avif_q70_then_jpeg85": {
+        "detection_rate_at_threshold": 1.0,
+        "mean_score": 1.0,
+        "min_score": 1.0
+      },
+      "resize_75pct": {
+        "detection_rate_at_threshold": 1.0,
+        "mean_score": 1.0,
+        "min_score": 1.0
+      },
+      "screenshot_like": {
+        "detection_rate_at_threshold": 1.0,
+        "mean_score": 1.0,
+        "min_score": 1.0
+      },
+      "crop_6pct_and_restore": {
+        "detection_rate_at_threshold": 1.0,
+        "mean_score": 1.0,
+        "min_score": 1.0
+      },
+      "crop_left_6pct_and_restore": {
+        "detection_rate_at_threshold": 1.0,
+        "mean_score": 0.979375,
+        "min_score": 0.7291666666666666
+      },
+      "crop_top_left_3pct_and_restore": {
+        "detection_rate_at_threshold": 1.0,
+        "mean_score": 0.9729166666666668,
+        "min_score": 0.71875
+      },
+      "rotate_1deg": {
+        "detection_rate_at_threshold": 1.0,
+        "mean_score": 0.9060416666666667,
+        "min_score": 0.7604166666666666
+      },
+      "rotate_3deg": {
+        "detection_rate_at_threshold": 1.0,
+        "mean_score": 1.0,
+        "min_score": 1.0
+      },
+      "perspective_horizontal": {
+        "detection_rate_at_threshold": 1.0,
+        "mean_score": 0.97625,
+        "min_score": 0.71875
+      },
+      "perspective_diagonal": {
+        "detection_rate_at_threshold": 1.0,
+        "mean_score": 0.8791666666666665,
+        "min_score": 0.6770833333333334
+      },
+      "blur_0_6": {
+        "detection_rate_at_threshold": 1.0,
+        "mean_score": 1.0,
+        "min_score": 1.0
+      },
+      "contrast_1_15": {
+        "detection_rate_at_threshold": 1.0,
+        "mean_score": 1.0,
+        "min_score": 1.0
+      }
+    },
+    {
+      "clean": {
+        "detection_rate_at_threshold": 1.0,
+        "mean_score": 1.0,
+        "min_score": 1.0
+      },
+      "jpeg_q85": {
+        "detection_rate_at_threshold": 1.0,
+        "mean_score": 1.0,
+        "min_score": 1.0
+      },
+      "jpeg_q65": {
+        "detection_rate_at_threshold": 1.0,
+        "mean_score": 1.0,
+        "min_score": 1.0
+      },
+      "double_jpeg_85_70": {
+        "detection_rate_at_threshold": 1.0,
+        "mean_score": 1.0,
+        "min_score": 1.0
+      },
+      "webp_q75_then_jpeg85": {
+        "detection_rate_at_threshold": 1.0,
+        "mean_score": 0.979375,
+        "min_score": 0.875
+      },
+      "avif_q70_then_jpeg85": {
+        "detection_rate_at_threshold": 1.0,
+        "mean_score": 1.0,
+        "min_score": 1.0
+      },
+      "resize_75pct": {
+        "detection_rate_at_threshold": 1.0,
+        "mean_score": 1.0,
+        "min_score": 1.0
+      },
+      "screenshot_like": {
+        "detection_rate_at_threshold": 1.0,
+        "mean_score": 1.0,
+        "min_score": 1.0
+      },
+      "crop_6pct_and_restore": {
+        "detection_rate_at_threshold": 1.0,
+        "mean_score": 0.9960416666666666,
+        "min_score": 0.8020833333333334
+      },
+      "crop_left_6pct_and_restore": {
+        "detection_rate_at_threshold": 1.0,
+        "mean_score": 0.97625,
+        "min_score": 0.6875
+      },
+      "crop_top_left_3pct_and_restore": {
+        "detection_rate_at_threshold": 1.0,
+        "mean_score": 0.9654166666666667,
+        "min_score": 0.6875
+      },
+      "rotate_1deg": {
+        "detection_rate_at_threshold": 1.0,
+        "mean_score": 0.8729166666666666,
+        "min_score": 0.7395833333333334
+      },
+      "rotate_3deg": {
+        "detection_rate_at_threshold": 1.0,
+        "mean_score": 0.99375,
+        "min_score": 0.6875
+      },
+      "perspective_horizontal": {
+        "detection_rate_at_threshold": 1.0,
+        "mean_score": 0.9652083333333333,
+        "min_score": 0.6875
+      },
+      "perspective_diagonal": {
+        "detection_rate_at_threshold": 1.0,
+        "mean_score": 0.8729166666666667,
+        "min_score": 0.7291666666666666
+      },
+      "blur_0_6": {
+        "detection_rate_at_threshold": 1.0,
+        "mean_score": 1.0,
+        "min_score": 1.0
+      },
+      "contrast_1_15": {
+        "detection_rate_at_threshold": 1.0,
+        "mean_score": 1.0,
+        "min_score": 1.0
+      }
+    }
+  ],
+  "overall_roc_auc_all_attacks_vs_controls": 0.9998058823529412,
+  "false_positive_rate_at_threshold": 0.0,
+  "limitations": [
+    "Synthetic images",
+    "Resize verification knows original dimensions",
+    "No social-platform or real screenshot samples"
+  ]
+}

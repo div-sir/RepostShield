@@ -1,0 +1,38 @@
+{
+  "samples": 30,
+  "image_size": [
+    256,
+    256
+  ],
+  "algorithm": "rs-dct-qim-v2",
+  "strength": 28.0,
+  "repetitions": 20,
+  "direct_thresholds": {
+    "payload": 0.75,
+    "carrier": 0.68
+  },
+  "geometry_thresholds": {
+    "payload": 0.8,
+    "carrier": 0.72
+  },
+  "python": "3.12.13",
+  "platform": "Linux-6.12.13-x86_64-with-glibc2.39",
+  "modes": {
+    "direct": {
+      "mean_ms": 2.1741569333092534,
+      "median_ms": 2.1695609998459986,
+      "p95_ms": 2.2686263997684364
+    },
+    "geometry_search": {
+      "mean_ms": 2.163998299981055,
+      "median_ms": 2.150322999796117,
+      "p95_ms": 2.270914250016176
+    },
+    "geometry_fallback_rotate_3deg": {
+      "mean_ms": 13.119904033313407,
+      "median_ms": 13.051592500005427,
+      "p95_ms": 13.719982400107256
+    }
+  },
+  "warning": "Latency depends strongly on CPU, image size, and BLAS/SciPy build."
+}

@@ -1,0 +1,59 @@
+{
+  "protocol": {
+    "algorithm": "rs-dct-qim-v2",
+    "repetitions": 20,
+    "sources": 60,
+    "direct_threshold": 0.75,
+    "image_size": [
+      256,
+      256
+    ]
+  },
+  "results": {
+    "16.0": {
+      "psnr_mean_db": 42.07989635818108,
+      "psnr_min_db": 41.1519672970217,
+      "webp_score_mean": 0.8392361111111112,
+      "webp_detection_at_0_75": 0.6666666666666666,
+      "jpeg65_detection_at_0_75": 1.0,
+      "negative_fpr_at_0_75": 0.0,
+      "negative_score_99pct": 0.625
+    },
+    "20.0": {
+      "psnr_mean_db": 41.37857115477614,
+      "psnr_min_db": 40.4503345247311,
+      "webp_score_mean": 0.928125,
+      "webp_detection_at_0_75": 1.0,
+      "jpeg65_detection_at_0_75": 1.0,
+      "negative_fpr_at_0_75": 0.0,
+      "negative_score_99pct": 0.625
+    },
+    "24.0": {
+      "psnr_mean_db": 40.31058510498825,
+      "psnr_min_db": 39.266182093655104,
+      "webp_score_mean": 0.9852430555555557,
+      "webp_detection_at_0_75": 1.0,
+      "jpeg65_detection_at_0_75": 1.0,
+      "negative_fpr_at_0_75": 0.0,
+      "negative_score_99pct": 0.6230208333333334
+    },
+    "28.0": {
+      "psnr_mean_db": 39.48280751312893,
+      "psnr_min_db": 38.278244269351994,
+      "webp_score_mean": 0.9809027777777779,
+      "webp_detection_at_0_75": 1.0,
+      "jpeg65_detection_at_0_75": 1.0,
+      "negative_fpr_at_0_75": 0.0,
+      "negative_score_99pct": 0.6145833333333334
+    },
+    "32.0": {
+      "psnr_mean_db": 38.82161139298808,
+      "psnr_min_db": 37.49992903467689,
+      "webp_score_mean": 0.9779513888888888,
+      "webp_detection_at_0_75": 1.0,
+      "jpeg65_detection_at_0_75": 1.0,
+      "negative_fpr_at_0_75": 0.0,
+      "negative_score_99pct": 0.625
+    }
+  }
+}

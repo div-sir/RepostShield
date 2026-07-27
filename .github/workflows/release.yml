@@ -1,0 +1,46 @@
+name: release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install build tools
+        run: python -m pip install build twine
+      - name: Run tests
+        run: |
+          python -m pip install .
+          python -W error::ResourceWarning -m unittest discover -s tests -v
+      - name: Verify tag matches package version
+        run: |
+          PACKAGE_VERSION="$(python -c 'import repostshield; print(repostshield.__version__)')"
+          test "v${PACKAGE_VERSION}" = "${GITHUB_REF_NAME}"
+      - name: Build and check distributions
+        run: |
+          export SOURCE_DATE_EPOCH="$(git log -1 --pretty=%ct)"
+          python -m build
+          python tools/normalize_sdist.py dist/*.tar.gz
+          python -m twine check dist/*
+          cd dist
+          sha256sum * > SHA256SUMS.txt
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          gh release create "${GITHUB_REF_NAME}"
+          dist/*
+          --verify-tag
+          --generate-notes
+          --title "RepostShield ${GITHUB_REF_NAME}"
